@@ -1,11 +1,9 @@
-import { getPhotoDescriptions } from './data.js';
 import { openBigPicture } from './big-picture.js';
 
-const drawMiniatures = () => {
+const drawMiniatures = (photos) => {
   const pictureTemplate = document.querySelector('#picture').content.querySelector('.picture');
   const photosContainer = document.querySelector('.pictures');
   const fragment = document.createDocumentFragment();
-  const photos = getPhotoDescriptions();
 
   for (let i = 0; i < photos.length; i++) {
     const currentPhoto = photos[i];
