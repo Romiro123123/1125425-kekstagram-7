@@ -1,5 +1,6 @@
 import { getData } from './api.js';
 import { drawMiniatures } from './draw.js';
+import { initFilters } from './filters.js';
 import './upload-form.js';
 import './image-editor.js';
 
@@ -8,4 +9,7 @@ const showDataError = () => {
   document.body.append(template.content.cloneNode(true));
 };
 
-getData().then(drawMiniatures).catch(showDataError);
+getData().then((photos) => {
+  drawMiniatures(photos);
+  initFilters(photos);
+}).catch(showDataError);
