@@ -24,6 +24,7 @@ const drawMiniatures = (photos) => {
     fragment.appendChild(photo);
   }
 
+  photosContainer.querySelectorAll('.picture').forEach((photo) => photo.remove());
   photosContainer.appendChild(fragment);
 };
 
